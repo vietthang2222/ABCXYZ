@@ -656,6 +656,19 @@
                 class="nav-link {{ request()->is('admin/orders*') ? 'active' : '' }}">
                 <i class="bi bi-receipt"></i> Đơn hàng
             </a>
+            <a href="{{ route('admin.ingredients.index') }}"
+                class="nav-link {{ request()->is('admin/ingredients*') ? 'active' : '' }}">
+                <i class="bi bi-box-seam"></i> Nguyên liệu
+            </a>
+
+            <a href="{{ route('admin.stock-imports.index') }}"
+                class="nav-link {{ request()->is('admin/stock-imports*') ? 'active' : '' }}">
+                <i class="bi bi-truck"></i> Nhập hàng
+            </a>
+            <a href="{{ route('admin.suppliers.index') }}"
+                class="nav-link {{ request()->is('admin/suppliers*') ? 'active' : '' }}">
+                <i class="bi bi-truck"></i> Nhà cung cấp
+            </a>
             <a href="{{ route('admin.users.index') }}"
                 class="nav-link {{ request()->is('admin/users*') ? 'active' : '' }}">
                 <i class="bi bi-people-fill"></i> Người dùng

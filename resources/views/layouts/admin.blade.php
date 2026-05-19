@@ -9,31 +9,31 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
-    body {
-        background: #f4f6f9;
-    }
+        body {
+            background: #f4f6f9;
+        }
 
-    .sidebar {
-        height: 100vh;
-        background: #1f2937;
-        color: #fff;
-    }
+        .sidebar {
+            height: 100vh;
+            background: #1f2937;
+            color: #fff;
+        }
 
-    .sidebar a {
-        color: #cbd5e1;
-        text-decoration: none;
-        display: block;
-        padding: 12px;
-    }
+        .sidebar a {
+            color: #cbd5e1;
+            text-decoration: none;
+            display: block;
+            padding: 12px;
+        }
 
-    .sidebar a:hover {
-        background: #374151;
-        color: #fff;
-    }
+        .sidebar a:hover {
+            background: #374151;
+            color: #fff;
+        }
 
-    .card {
-        border-radius: 12px;
-    }
+        .card {
+            border-radius: 12px;
+        }
     </style>
 </head>
 
@@ -60,7 +60,7 @@
 
         </div>
     </div>
-
+    @stack('scripts')
 </body>
 
 </html>

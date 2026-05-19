@@ -11,10 +11,12 @@ use App\Http\Controllers\admin\TableController;
 use App\Http\Controllers\admin\OrderController as AdminOrderController;
 use App\Http\Controllers\admin\DashboardController;
 use App\Http\Controllers\admin\UserController;
-
+use App\Http\Controllers\Admin\IngredientController;
+use App\Http\Controllers\Admin\StockImportController;
+use App\Http\Controllers\Admin\SupplierController;
 // STAFF
 use App\Http\Controllers\Staff\OrderController as StaffOrderController;
-use App\Http\Controllers\Staff\TableController as StaffTableController; // ✅ THÊM
+use App\Http\Controllers\Staff\TableController as StaffTableController;
 
 // SHIPPER
 use App\Http\Controllers\Shipper\OrderController as ShipperOrderController;
@@ -61,11 +63,23 @@ Route::middleware(['auth', 'role:admin'])
         Route::resource('tables', TableController::class);
 
         Route::resource('users', UserController::class);
+        Route::resource('ingredients', IngredientController::class);
+
+        Route::get(
+            'stock-imports',
+            [StockImportController::class, 'index']
+        )->name('stock-imports.index');
+
+        Route::post(
+            'stock-imports',
+            [StockImportController::class, 'store']
+        )->name('stock-imports.store');
 
         Route::get('orders', [AdminOrderController::class, 'index'])->name('orders.index');
         Route::get('orders/{id}', [AdminOrderController::class, 'show'])->name('orders.show');
         Route::put('orders/{id}', [AdminOrderController::class, 'update'])->name('orders.update');
         Route::delete('orders/{id}', [AdminOrderController::class, 'destroy'])->name('orders.destroy');
+        Route::resource('suppliers', SupplierController::class);
     });
 
 /*
@@ -88,10 +102,20 @@ Route::middleware(['auth', 'role:staff'])
         Route::get('orders/create', [StaffOrderController::class, 'create'])->name('orders.create');
         Route::post('orders/store', [StaffOrderController::class, 'store'])->name('orders.store');
         Route::get('orders/{id}', [StaffOrderController::class, 'show'])->name('orders.show');
+
+        Route::get('orders/{id}/edit', [StaffOrderController::class, 'edit'])->name('orders.edit');
+        Route::put('orders/{id}', [StaffOrderController::class, 'update'])->name('orders.update');
+
         Route::post('orders/{id}/pay', [StaffOrderController::class, 'pay'])->name('orders.pay');
+
+        // ❌ KHÔNG DÙNG NỮA (có thể giữ lại nhưng đã bị chặn trong controller)
         Route::delete('orders/{id}', [StaffOrderController::class, 'destroy'])->name('orders.destroy');
 
-        // ===== TABLES (🔥 FIX LỖI CHÍNH) =====
+        // ✅ THÊM ROUTE HỦY ĐƠN (QUAN TRỌNG)
+        Route::post('orders/{id}/cancel', [StaffOrderController::class, 'cancel'])
+            ->name('orders.cancel');
+
+        // ===== TABLES =====
         Route::get('tables', [StaffTableController::class, 'index'])->name('tables.index');
     });
 
